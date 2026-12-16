@@ -1,0 +1,17 @@
+{
+  "name": "wireframe-mode",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A pen button that turns any React prototype into a wireframe, then brings back only the parts you pick.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "modern-screenshot": "^4.7.0"
+  }
+}
