@@ -159,6 +159,9 @@ export default function PrototypeSettings({
   const [host] = useState(() => {
     const element = document.createElement('div');
     element.setAttribute('data-wireframe-ui', '');
+    // Outside <body>, the controls would inherit <html>'s font, which pages rarely
+    // set (it falls back to the browser's serif). Borrow the page's body font.
+    element.style.fontFamily = getComputedStyle(document.body).fontFamily;
     return element;
   });
   useLayoutEffect(() => {
