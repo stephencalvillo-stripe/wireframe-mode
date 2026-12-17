@@ -24,7 +24,7 @@ What you get:
 - **A docked bar**: the button opens up into a bar along the bottom edge with
   everything below, plus the Wireframe switch at its right end (turn it off
   there). The page shrinks to make room, so the bar never covers anything. The
-  bar is purple while you pick and dark slate once you're done.
+  bar is purple while you pick and black once you're done.
 - **Pick what to show**: click or drag over content to bring it back at full
   fidelity. **Done** makes the page usable again with the picks kept, including
   across pages. Menus opened from picked buttons show too.
