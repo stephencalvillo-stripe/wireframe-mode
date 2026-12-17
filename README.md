@@ -187,7 +187,8 @@ the tool works and how to measure a change.
 - Saved picks are tied to the page's markup: big restructures can orphan them.
 - Export screenshot captures the visible page area (the viewport minus the bar),
   not the whole page, and may miss cross-origin images that block it.
-- The bar doesn't collapse on narrow screens; it is built for desktop widths.
+- Under 720px wide the bar shrinks to icon buttons (each keeps its label for screen readers). The
+  dialogs and the picking overlay are still designed for desktop widths.
 
 ## Keeping a copy up to date
 
