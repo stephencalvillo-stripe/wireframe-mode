@@ -23,7 +23,7 @@ const code = sources.filter(({ name }) => name.endsWith('.js') || name.endsWith(
 const read = name => sources.find(file => file.name === name).text;
 
 // Bytes of source (JS, JSX and CSS, comments included). Raise it on purpose, not by accident.
-const SOURCE_BUDGET_BYTES = 120_000;
+const SOURCE_BUDGET_BYTES = 125_000;
 const ALLOWED_PACKAGES = new Set(['react', 'react-dom', 'react-dom/client', 'modern-screenshot', 'react/jsx-runtime']);
 
 test('the tool imports only its own folder and a short list of packages', () => {

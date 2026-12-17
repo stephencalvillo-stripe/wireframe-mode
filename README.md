@@ -75,7 +75,7 @@ That's all that's required. Everything else is optional.
 | `pickGroups` | `[]` | Selectors for other widgets that should be picked as one unit (e.g. a search field with a rotating placeholder). |
 | `defaultFlowLabel` | `'Default'` | Label for the unsaved, fully wireframed flow in the Flows menu. |
 | `fitSelectors` | `[]` | Selectors for elements the page sizes to the full viewport (`h-screen`, `100vh`). While the bar is up they're shortened by its height. See "The bar and page layout". |
-| `bottomOffset` | `16` | Pixels above the bottom edge for the pen button while wireframe is off. Raise it to clear a fixed footer or bar. The docked bar ignores it. |
+| `bottomOffset` | `16` | Pixels above the bottom edge for the pen button while wireframe is off. Raise it to clear a fixed footer or bar. The docked bar ignores it. The pen already steps to the left of any button-sized element your prototype fixes in the bottom-right corner (help, settings, chat), so this is only for full-width bars. |
 
 ## The bar and page layout
 
