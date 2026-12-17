@@ -87,3 +87,11 @@ A change that makes a number clearly worse needs a reason.
 Update `README.md` (behavior, props, limits), and this file if a rule above changes.
 If a change adds a prop or a new way to apply the tool, update
 [add-wireframe-mode](../add-wireframe-mode/SKILL.md) too. Do not commit or push unless asked.
+
+## Consumers
+
+This repository is the source of truth. Anything that mounts the tool holds a synced
+copy of `src/`, this README, `scripts/wireframeMode.test.mjs` and these two skills, and
+refreshes it from a checkout of this repo. After a change here: run `npm test`, commit,
+push, then run each consumer's sync script. Never fix a bug in a synced copy; fix it here.
+`mount<Name>.jsx` files are a host's own wiring and live only in the host.

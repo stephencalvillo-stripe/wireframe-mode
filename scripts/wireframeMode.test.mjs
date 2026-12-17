@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,11 +9,15 @@ import { fileURLToPath } from 'node:url';
 // `.cursor/skills/wireframe-mode/SKILL.md`.
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const toolDir = resolve(root, 'src');
-// `mountDashboard.jsx` is this repo's Dashboard wiring; the tool is copied without it.
-const REPO_ONLY = new Set();
+// This file runs unchanged in two places: here (the tool is `src/`) and inside a
+// prototype that keeps a synced copy (the tool is `src/prototype-settings/`).
+const copied = resolve(root, 'src/prototype-settings');
+const toolDir = existsSync(copied) ? copied : resolve(root, 'src');
+// A host that mounts the tool keeps its own wiring next to it, named `mount<Name>.jsx`.
+// That wiring is not part of the tool and is never copied into other projects.
+const isHostWiring = name => /^mount[A-Z]/.test(name);
 const sources = readdirSync(toolDir)
-  .filter(name => /\.(jsx?|css)$/.test(name) && !REPO_ONLY.has(name))
+  .filter(name => /\.(jsx?|css)$/.test(name) && !isHostWiring(name))
   .map(name => ({ name, text: readFileSync(resolve(toolDir, name), 'utf8') }));
 const code = sources.filter(({ name }) => name.endsWith('.js') || name.endsWith('.jsx'));
 const read = name => sources.find(file => file.name === name).text;
@@ -42,9 +46,9 @@ test('every relative import resolves to a file in the folder', () => {
       const file = specifier.slice(2);
       assert.ok(
         names.has(file) || ['.js', '.jsx', '.css'].some(extension => names.has(file + extension)),
-        `${name} imports ${specifier}, which isn't in src/prototype-settings`,
+        `${name} imports ${specifier}, which isn't in the tool folder`,
       );
-      assert.ok(!REPO_ONLY.has(file), `${name} depends on ${file}, which isn't copied with the tool`);
+      assert.ok(!isHostWiring(file), `${name} depends on ${file}, which isn't copied with the tool`);
     }
   }
 });
@@ -92,6 +96,6 @@ test('every prop is documented in the README table', () => {
   const component = read('PrototypeSettings.jsx');
   const signature = component.match(/export default function PrototypeSettings\(\{([\s\S]*?)\}\)/)[1];
   const props = [...signature.matchAll(/^\s*(\w+)/gm)].map(match => match[1]);
-  const readme = readFileSync(resolve(root, 'README.md'), 'utf8');
+  const readme = readFileSync(resolve(existsSync(resolve(toolDir, 'README.md')) ? toolDir : root, 'README.md'), 'utf8');
   for (const prop of props) assert.match(readme, new RegExp(`\\|\\s*\`${prop}\``), `README has no row for the ${prop} prop`);
 });

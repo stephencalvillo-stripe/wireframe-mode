@@ -10,6 +10,11 @@ is `src/`. Nothing else here is shipped into other projects.
   [wireframe-mode](.cursor/skills/wireframe-mode/SKILL.md) first, then
   [README.md](README.md) for behavior and props.
 
+**This repository is the source of truth.** Change the tool, its README, its skills and
+`scripts/wireframeMode.test.mjs` here and nowhere else. Prototypes and sites that mount
+the tool keep a copy and refresh it with their own sync script from a checkout of this
+repo; never edit a synced copy. Commit and push here first, then sync the consumers.
+
 Three promises, enforced where possible by `npm test`: it stays **portable**
 (imports only its own folder, `react`, `react-dom`, `modern-screenshot`), **light**
 (small source, nothing running while idle), and **non-invasive** (it never
