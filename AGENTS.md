@@ -14,6 +14,8 @@ is `src/`. Nothing else here is shipped into other projects.
 `scripts/wireframeMode.test.mjs` here and nowhere else. Prototypes and sites that mount
 the tool keep a copy and refresh it with their own sync script from a checkout of this
 repo; never edit a synced copy. Commit and push here first, then sync the consumers.
+How the three repositories relate, and the commands for each step, are in
+[docs/how-the-repos-fit.md](docs/how-the-repos-fit.md).
 
 Three promises, enforced where possible by `npm test`: it stays **portable**
 (imports only its own folder, `react`, `react-dom`, `modern-screenshot`), **light**
