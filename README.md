@@ -30,7 +30,10 @@ What you get:
   fidelity. **Done** makes the page usable again with the picks kept, including
   across pages. Menus opened from picked buttons show too.
 - **Flows**: save the current picks under a name, switch between them (from
-  the flow name on the bar), override or save as new, discard.
+  the flow name on the bar), override or save as new, discard. Every view
+  belongs to a named flow: pressing **Done** on picks that aren't in a flow yet
+  asks for a name first. **New flow** clears the picks, wireframes the page
+  again and starts a flow under the name you give it.
 - **Export screenshot**: downloads the current view as a grayscale PNG.
 
 ## Requirements
